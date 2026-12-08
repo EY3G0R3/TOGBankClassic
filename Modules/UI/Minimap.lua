@@ -55,10 +55,16 @@ function TOGBankClassic_UI_Minimap:Toggle()
 	end
 end
 
+-- TOOLTIP-UPM-001 (Vishiswaz, UGI Discord 2026-12-06: match Ultimate Profession Master's "Wording,
+-- formatting, title"): UPM's layout from TOGProfessionMaster/GUI/MinimapButton.lua -- the brand name,
+-- a blank line, then each click spelled out with the click in gold. `nil, nil, nil, true` keeps the
+-- default colour and opts into the engine's wrap preset, as UPM does. OnClick ignores the button, so
+-- the line says "Click", not "Left-click".
 function TOGBankClassic_UI_Minimap:ShowTooltip()
 	GameTooltip:SetOwner(WorldFrame, "ANCHOR_CURSOR")
-	GameTooltip:AddLine(TOGBankClassic_Constants.BrandName())
-	GameTooltip:AddDoubleLine("Click", "Guild Bank", 1, 1, 1)
-	GameTooltip:AddDoubleLine("Shift-Click", "Options", 1, 1, 1)
+	GameTooltip:AddLine(TOGBankClassic_Constants.BrandName(), nil, nil, nil, true)
+	GameTooltip:AddLine(" ")
+	GameTooltip:AddLine("|cffffd100Click|r to toggle the Guild Bank window", nil, nil, nil, true)
+	GameTooltip:AddLine("|cffffd100Shift+Click|r to open settings", nil, nil, nil, true)
 	GameTooltip:Show()
 end

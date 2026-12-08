@@ -1,5 +1,18 @@
 # Ultimate Bank Changelog (formerly TOG Bank / TOGBankClassic)
 
+## [v1.11.5] (2026-12-08) - Matching Minimap Tooltip
+
+### Improvements
+
+- **TOOLTIP-UPM-001: the minimap tooltip now matches Ultimate Profession Master's.** Asked by
+  Vishiswaz on the Ultimate Guild Invite Discord 2026-12-06 ("Wording, formatting, title"), passed on
+  by FastGuildInvite's workspace. `TOGBankClassic_UI_Minimap:ShowTooltip` in `Modules/UI/Minimap.lua`
+  used two double lines ("Click" / "Guild Bank", "Shift-Click" / "Options"); it now uses UPM's
+  layout from `TOGProfessionMaster/GUI/MinimapButton.lua`: the brand-coloured name, a blank line,
+  then "Click to toggle the Guild Bank window" and "Shift+Click to open settings" with the click in
+  gold, each line opting into the tooltip's wrap preset. `Tests/browse_spec.lua` pins all four lines
+  and the wrap flag.
+
 ## [v1.11.4] (2026-11-18) - Whole Coin Icon
 
 ### Bug Fixes

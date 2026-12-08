@@ -1946,10 +1946,20 @@ describe("BROWSE-001: the window", function()
 		dataObject.OnClick(nil, "LeftButton")
 		assert.equal(1, toggled.options, "shift-click did not open the options")
 		assert.equal(1, toggled.browse)
-		-- The tooltip names what the click does.
+		-- The tooltip names what the click does, in UPM's layout (TOOLTIP-UPM-001): brand title,
+		-- blank line, then the clicks spelled out in gold, every text line wrapping.
 		GameTooltip:ClearLines()
 		TOGBankClassic_UI_Minimap:ShowTooltip()
-		assert.equal("Guild Bank", GameTooltip._lines[2].right)
+		local lines = GameTooltip._lines
+		assert.equal(4, #lines)
+		assert.equal(TOGBankClassic_Constants.BrandName(), lines[1].left)
+		assert.equal(" ", lines[2].left)
+		assert.equal("|cffffd100Click|r to toggle the Guild Bank window", lines[3].left)
+		assert.equal("|cffffd100Shift+Click|r to open settings", lines[4].left)
+		for _, i in ipairs({ 1, 3, 4 }) do
+			assert.is_true(lines[i].wrap, "tooltip line " .. i .. " does not wrap")
+			assert.is_nil(lines[i].right, "tooltip line " .. i .. " is still a double line")
+		end
 		-- /togbank legacy, typed (the operator: "rename it from togbank browse to togbank legacy"):
 		-- the real dispatcher with the faithful GetArgs (chatcommand_spec's reason for
 		-- env.stubCore), and `browse` no longer a command. ENTRY-002 (v1.5.1, the operator: "the
