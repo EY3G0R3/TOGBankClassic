@@ -1,5 +1,21 @@
 # Ultimate Bank Changelog (formerly TOG Bank / TOGBankClassic)
 
+## [v1.12.0] (2026-12-18) - Minimap Right-Click Menu
+
+### New Features
+
+- **MMB-MENU-001: right-clicking the minimap button opens a menu with Settings, Requests and Log.**
+  Asked by Vishiswaz in #ultimate-bank 2026-12-17, to standardize the Ultimate addons' minimap
+  buttons on Ultimate Dibs' right-click list. `Modules/UI/Minimap.lua` now passes the button to
+  `OnClick` and, on `RightButton`, opens `TOGBankClassic_UI_Minimap:MenuItems()` through
+  LibAceGUIWidgets-1.0's `ToggleMenu` at width 180, the same call and width as
+  `Dibs/GUI/Minimap.lua`. Settings opens the options, and Requests and Log open the Guild Bank
+  window on those tabs (`TOGBankClassic_UI_Browse:Open(tab)`). If the library is not loaded,
+  right-click opens Settings. Left click and Shift+Click are unchanged. The tooltip gains a line
+  listing the menu, built from the same item list so the two cannot drift. `Tests/browse_spec.lua`
+  drives the real LDB `OnClick` against the real LibAceGUIWidgets and checks each entry, the
+  fallback, and all five tooltip lines.
+
 ## [v1.11.5] (2026-12-08) - Matching Minimap Tooltip
 
 ### Improvements

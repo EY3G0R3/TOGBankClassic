@@ -246,7 +246,8 @@ BASIC USAGE
 ================================================================================
 
 OPENING THE INTERFACE:
-  Click the minimap button (shift-click it for the options).
+  Click the minimap button (shift-click it for the options, or right-click
+  it for a menu of Settings, Requests and Log).
     Opens the Guild Bank window: every bank character's items as ONE
     sortable list, with Browse, Bankers, Requests, Log and Shopping List
     tabs (plus List Setup for whoever edits the shopping list, and Shop for
@@ -516,6 +517,10 @@ Minimap button (click)
   character with their status, when they last published, and what they hold;
   click one to see just that bank. Also reachable from the Browse button on
   the old Inventory window. Shift-click the minimap button for the options.
+
+Minimap button (right-click)
+  A menu: Settings opens the options; Requests and Log open the Guild Bank
+  window on that tab.
 
 /togbank legacy
   Opens the old Inventory window (a tab per bank character), while it lasts.
@@ -1058,6 +1063,14 @@ When reporting bugs, please include:
 ================================================================================
 CHANGELOG HIGHLIGHTS
 ================================================================================
+
+Version 1.12.0:
+---------------
+NEW FEATURES:
+- Right-click the minimap button for a menu of Settings, Requests and Log
+
+COMPATIBILITY: v1.12.0 works with v1.11.x. Nothing it sends between players
+changed.
 
 Version 1.11.1:
 ---------------

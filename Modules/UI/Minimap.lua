@@ -26,11 +26,10 @@ function TOGBankClassic_UI_Minimap:Init()
 		OnLeave = function()
 			TOGBankClassic_UI:HideTooltip()
 		end,
-		-- ENTRY-001 (operator 2026-09-13: "can you make the MMB open the new UI and browse open the
-		-- legacy ui?"): the click is the Guild Bank window; `/togbank legacy` is the old Inventory
-		-- window for as long as it exists (BROWSE-002 follow-on (d) retires it).
-		OnClick = function(_, _)
-			if IsShiftKeyDown() then
+		OnClick = function(frame, button)
+			if button == "RightButton" then
+				self:RightClick(frame)
+			elseif IsShiftKeyDown() then
 				TOGBankClassic_Options:Open()
 			else
 				TOGBankClassic_UI_Browse:Toggle()
@@ -55,16 +54,30 @@ function TOGBankClassic_UI_Minimap:Toggle()
 	end
 end
 
--- TOOLTIP-UPM-001 (Vishiswaz, UGI Discord 2026-12-06: match Ultimate Profession Master's "Wording,
--- formatting, title"): UPM's layout from TOGProfessionMaster/GUI/MinimapButton.lua -- the brand name,
--- a blank line, then each click spelled out with the click in gold. `nil, nil, nil, true` keeps the
--- default colour and opts into the engine's wrap preset, as UPM does. OnClick ignores the button, so
--- the line says "Click", not "Left-click".
+function TOGBankClassic_UI_Minimap:MenuItems()
+	return {
+		{ text = "Settings", onClick = function() TOGBankClassic_Options:Open() end },
+		{ text = "Requests", onClick = function() TOGBankClassic_UI_Browse:Open("requests") end },
+		{ text = "Log",      onClick = function() TOGBankClassic_UI_Browse:Open("log") end },
+	}
+end
+
+function TOGBankClassic_UI_Minimap:RightClick(anchor)
+	local W = LibStub("LibAceGUIWidgets-1.0", true)
+	if not (W and W.ToggleMenu and anchor) then
+		return TOGBankClassic_Options:Open()
+	end
+	W:ToggleMenu(anchor, self:MenuItems(), { width = 180 })
+end
+
 function TOGBankClassic_UI_Minimap:ShowTooltip()
+	local names = {}
+	for i, item in ipairs(self:MenuItems()) do names[i] = item.text end
 	GameTooltip:SetOwner(WorldFrame, "ANCHOR_CURSOR")
 	GameTooltip:AddLine(TOGBankClassic_Constants.BrandName(), nil, nil, nil, true)
 	GameTooltip:AddLine(" ")
 	GameTooltip:AddLine("|cffffd100Click|r to toggle the Guild Bank window", nil, nil, nil, true)
+	GameTooltip:AddLine("|cffffd100Right-Click|r for: " .. table.concat(names, ", "), nil, nil, nil, true)
 	GameTooltip:AddLine("|cffffd100Shift+Click|r to open settings", nil, nil, nil, true)
 	GameTooltip:Show()
 end

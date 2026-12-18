@@ -1946,17 +1946,47 @@ describe("BROWSE-001: the window", function()
 		dataObject.OnClick(nil, "LeftButton")
 		assert.equal(1, toggled.options, "shift-click did not open the options")
 		assert.equal(1, toggled.browse)
-		-- The tooltip names what the click does, in UPM's layout (TOOLTIP-UPM-001): brand title,
-		-- blank line, then the clicks spelled out in gold, every text line wrapping.
+		require("env.libs").load("LibAceGUIWidgets-1.0")
+		local W = LibStub("LibAceGUIWidgets-1.0")
+		local realToggleMenu, menus = W.ToggleMenu, {}
+		W.ToggleMenu = function(lib, anchor, items, opts)
+			menus[#menus + 1] = { anchor = anchor, items = items, opts = opts }
+			return realToggleMenu(lib, anchor, items, opts)
+		end
+		local opened = {}
+		TOGBankClassic_UI_Browse.Open = function(_, tab) opened[#opened + 1] = tab end
+		local button = CreateFrame("Button")
+		_G.IsShiftKeyDown = function() return false end
+		dataObject.OnClick(button, "RightButton")
+		W.ToggleMenu = realToggleMenu
+		assert.equal(1, #menus, "right-click did not open a menu")
+		assert.equal(button, menus[1].anchor)
+		assert.same({ width = 180 }, menus[1].opts)
+		local labels = {}
+		for i, item in ipairs(menus[1].items) do labels[i] = item.text end
+		assert.same({ "Settings", "Requests", "Log" }, labels)
+		assert.equal(1, toggled.browse, "right-click toggled the Guild Bank window")
+		assert.equal(1, toggled.options, "right-click opened settings without a menu pick")
+		menus[1].items[1].onClick()
+		assert.equal(2, toggled.options, "the Settings entry did not open settings")
+		menus[1].items[2].onClick()
+		menus[1].items[3].onClick()
+		assert.same({ "requests", "log" }, opened)
+		LibStub.libs["LibAceGUIWidgets-1.0"] = nil
+		TOGBankClassic_UI_Minimap:RightClick(button)
+		LibStub.libs["LibAceGUIWidgets-1.0"] = W
+		assert.equal(3, toggled.options, "with no menu library, right-click did not fall back to settings")
+		assert.equal(W, LibStub("LibAceGUIWidgets-1.0", true), "the real menu library was not put back")
 		GameTooltip:ClearLines()
 		TOGBankClassic_UI_Minimap:ShowTooltip()
 		local lines = GameTooltip._lines
-		assert.equal(4, #lines)
+		assert.equal(5, #lines)
 		assert.equal(TOGBankClassic_Constants.BrandName(), lines[1].left)
 		assert.equal(" ", lines[2].left)
 		assert.equal("|cffffd100Click|r to toggle the Guild Bank window", lines[3].left)
-		assert.equal("|cffffd100Shift+Click|r to open settings", lines[4].left)
-		for _, i in ipairs({ 1, 3, 4 }) do
+		assert.equal("|cffffd100Right-Click|r for: Settings, Requests, Log", lines[4].left)
+		assert.equal("|cffffd100Shift+Click|r to open settings", lines[5].left)
+		for _, i in ipairs({ 1, 3, 4, 5 }) do
 			assert.is_true(lines[i].wrap, "tooltip line " .. i .. " does not wrap")
 			assert.is_nil(lines[i].right, "tooltip line " .. i .. " is still a double line")
 		end
