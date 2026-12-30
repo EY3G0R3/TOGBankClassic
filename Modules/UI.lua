@@ -1526,6 +1526,13 @@ function TOGBankClassic_UI:SearchMatch(query, ...)
 	return table.concat(parts, " "):lower():find(tostring(query):lower(), 1, true) ~= nil
 end
 
+function TOGBankClassic_UI:CreateSearchBox()
+	if self.GetWidgetVersion and self:GetWidgetVersion("LAGW-SearchBox") then
+		return self:Create("LAGW-SearchBox")
+	end
+	return self:Create("TOGBankSearchBox")
+end
+
 do
 	local Type, Version = "TOGBankSearchBox", 1
 	-- The REAL library, not TOGBankClassic_UI (UI-OWN-TABLE-001): widget code is the one place that

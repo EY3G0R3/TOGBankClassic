@@ -26,7 +26,7 @@
 <h3>Powerful Search and Filters</h3>
 
 <ul>
-<li>Guild-Wide Search: one search box across every bank character &mdash; every word you type has to appear somewhere in the row</li>
+<li>Guild-Wide Search: one search box across every bank character &mdash; every word you type has to appear somewhere in the row, and accents don't matter, so "Helena" finds "H&euml;lena"</li>
 <li>Filters Across The Top: bank, type, subtype, slot, quality, level range and <strong>Usable by me</strong> (hides anything your character cannot use &mdash; wrong class, race, armour or weapon type, or too high a level); they apply as you change them, and <strong>Clear</strong> puts them all back</li>
 <li>Sortable Columns: click any column heading &mdash; name, quantity, banker, type, required level &mdash; to sort by it; click again to reverse</li>
 <li>Banker Column: which bank character holds the item, with a dot for that bank's status (green current, red behind, yellow an update on its way)</li>
@@ -379,6 +379,14 @@
 <p>In practice that means a fix to the shared sync layer benefits every addon built on it at once, and running several of them costs less than the sum of their parts. Each is published separately and installs automatically through the CurseForge app.</p>
 
 <h2>Recent Updates</h2>
+
+<h3>v1.12.1 - Accent-Free Search</h3>
+
+<p><strong>Changed</strong></p>
+<ul>
+<li>Every search box in the addon now ignores accents, so typing "Helena" finds "H&euml;lena" and "creme" finds "Cr&egrave;me". That covers the Browse, Shop, Bankers, Log, Requests and Shopping List tabs, the Mailbox window and the Search window.</li>
+<li>The Mailbox and Search windows' filters now work like every other search box: each word you type can appear anywhere, in any order, and a dash or a bracket in what you type no longer stops the Search window finding anything.</li>
+</ul>
 
 <h3>v1.12.0 - Minimap Right-Click Menu</h3>
 

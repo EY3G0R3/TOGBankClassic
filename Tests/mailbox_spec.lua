@@ -520,6 +520,24 @@ describe("MAILUI-002: mails", function()
 		assert.truthy(rows[4].name:find("1|T.-|t.-23|T.-|t.-45|T.-|t"), "the money row does not show the amount: " .. tostring(rows[4].name))
 	end)
 
+	it("filters through the library's search: accents ignored, every word anywhere on the mail", function()
+		env.reset({ frames = true }); env.stubOutput()
+		require("env.libs").load("LibAceGUIWidgets-1.0")
+		env.loadUI()
+		load(true)
+		assert.is_function(TOGBankClassic_UI.Widgets and TOGBankClassic_UI.Widgets.SearchFold, "precondition: the library has no SearchFold")
+		local mails = {
+			{ sender = "Hëlena", subject = "donation", attachments = { { name = "Linen Cloth" } } },
+			{ sender = "Bob", subject = "mats", attachments = { { name = "Crème Brûlée" }, { name = "Wool Cloth" } } },
+		}
+		local byName = M:FilterMails(mails, "helena")
+		assert.equal(1, #byName); assert.equal("Hëlena", byName[1].sender)
+		local byItem = M:FilterMails(mails, "creme brulee")
+		assert.equal(1, #byItem); assert.equal(1, #byItem[1].attachments)
+		assert.equal("Crème Brûlée", byItem[1].attachments[1].name)
+		assert.equal(1, #M:FilterRows({ { name = "Linen Cloth", sender = "Hëlena" }, { name = "Wool Cloth", sender = "Bob" } }, "linen helena"))
+	end)
+
 	it("flags a mail whose attachment an open order wants, and a COD mail, on the mail row and the item row", function()
 		TOGBankClassic_Guild.Info.requests = { r1 = { id = "r1", bank = ME, itemID = 858, quantity = 5, fulfilled = 0, status = "open" } }
 		wow.mail[2].cod = 900

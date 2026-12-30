@@ -131,6 +131,39 @@ describe("TOGBankSearchBox", function()
 	end)
 end)
 
+describe("TOGBankClassic_UI:CreateSearchBox", function()
+	before_each(function()
+		env.reset({ frames = true }); env.stubOutput()
+	end)
+
+	it("builds the library's LAGW-SearchBox when the library registers it", function()
+		local UI = loadUIWithLibrary()
+		assert.is_number(UI:GetWidgetVersion("LAGW-SearchBox"), "precondition: the sibling library has no LAGW-SearchBox")
+		local w = UI:CreateSearchBox()
+		assert.equal("LAGW-SearchBox", w.type)
+		assert.is_table(w.editbox.searchIcon)
+	end)
+
+	it("falls back to the addon's own box only when the library lacks LAGW-SearchBox", function()
+		local UI = loadUIWithLibrary()
+		local real = UI.GetWidgetVersion
+		UI.GetWidgetVersion = function(self, t) if t == "LAGW-SearchBox" then return nil end return real(self, t) end
+		local ok, w = pcall(UI.CreateSearchBox, UI)
+		UI.GetWidgetVersion = nil
+		assert(ok, w)
+		assert.equal("TOGBankSearchBox", w.type)
+	end)
+
+	it("is the only way any window builds a search box", function()
+		for _, path in ipairs({ "Modules/UI/Browse.lua", "Modules/UI/CraftList.lua", "Modules/UI/Mailbox.lua",
+			"Modules/UI/Requests.lua", "Modules/UI/Search.lua" }) do
+			local src = env.readFile(path)
+			assert.is_nil(src:find('Create("TOGBankSearchBox")', 1, true), path .. " builds the local box directly")
+			assert.is_truthy(src:find("CreateSearchBox()", 1, true), path .. " builds no search box through the helper")
+		end
+	end)
+end)
+
 describe("TOGBankClassic_UI:SearchMatch", function()
 	local UI
 
@@ -151,6 +184,13 @@ describe("TOGBankClassic_UI:SearchMatch", function()
 		assert.is_true(UI:SearchMatch("", "anything"))
 		assert.is_true(UI:SearchMatch(nil, "anything"))
 		assert.is_true(UI:SearchMatch("x", nil, "x"))
+	end)
+
+	it("ignores accents on both sides: Helena finds Hëlena, and Hëlena finds Helena", function()
+		assert.is_true(UI:SearchMatch("helena", "Hëlena-Azuresong"))
+		assert.is_true(UI:SearchMatch("HËLENA", "Helena"))
+		assert.is_true(UI:SearchMatch("aethelred", "Æthelred"))
+		assert.is_false(UI:SearchMatch("helena", "Hilda"))
 	end)
 
 	it("degrades to a substring test without the library, rather than to no filter", function()
@@ -449,9 +489,9 @@ describe("Requests: ONE search across every column", function()
 		for key in src:gmatch('{ key = "(%w+)",[^\n]-search = true') do with[#with + 1] = key end
 		assert.same({ "date", "requester", "bank", "quantity", "item", "fulfilled" }, with)
 		local boxes = 0
-		for _ in src:gmatch('Create%("TOGBankSearchBox"%)') do boxes = boxes + 1 end
+		for _ in src:gmatch('CreateSearchBox%(%)') do boxes = boxes + 1 end
 		assert.equal(1, boxes, "the Requests window must build exactly one search box")
-		local boxAt = src:find('Create("TOGBankSearchBox")', 1, true)
+		local boxAt = src:find('CreateSearchBox()', 1, true)
 		local dropdownAt = src:find('requesterFilter = TOGBankClassic_UI:Create("Dropdown")', 1, true)
 		assert.is_true(boxAt < dropdownAt, "the search box must be added to the window BEFORE the dropdown row")
 	end)

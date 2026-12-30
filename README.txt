@@ -259,7 +259,8 @@ OPENING THE INTERFACE:
 
 SEARCHING FOR ITEMS:
   Type in the search box across the top of the Browse tab; every word you
-  type has to appear somewhere in the row. Narrow further with the filters
+  type has to appear somewhere in the row, and accents don't matter
+  ("Helena" finds the accented spelling too). Narrow further with the filters
   beside it (bank, type, subtype, slot, quality, level range, usable by me);
   Clear puts them all back. Click a column heading to sort by it. The Banker
   column says which bank character holds the item, with a dot for that bank's
@@ -1063,6 +1064,16 @@ When reporting bugs, please include:
 ================================================================================
 CHANGELOG HIGHLIGHTS
 ================================================================================
+
+Version 1.12.1:
+---------------
+CHANGES:
+- Every search box ignores accents: "Helena" finds the accented spelling
+- The Mailbox and Search windows' filters match every word anywhere, in any
+  order, like the other search boxes
+
+COMPATIBILITY: v1.12.1 works with v1.12.0 and v1.11.x. Nothing it sends
+between players changed.
 
 Version 1.12.0:
 ---------------

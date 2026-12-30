@@ -205,23 +205,20 @@ function Mailbox:NeededAttachments(mails)
 	return out
 end
 
---- The filter text as it is matched: lowercased, trimmed. "" means no filter.
 local function normalise(text)
-	return (tostring(text or ""):lower():gsub("^%s+", ""):gsub("%s+$", ""))
+	return (tostring(text or ""):gsub("^%s+", ""):gsub("%s+$", ""))
 end
 
 local function contains(s, text)
-	return (s or ""):lower():find(text, 1, true) ~= nil
+	return TOGBankClassic_UI:SearchMatch(text, s or "")
 end
 
---- The rows whose name or sender contains `text` (case-insensitive substring). Empty text keeps
---- every row. Never mutates `rows`.
 function Mailbox:FilterRows(rows, text)
 	text = normalise(text)
 	if text == "" then return rows end
 	local out = {}
 	for _, r in ipairs(rows) do
-		if contains(r.name, text) or contains(r.sender, text) then
+		if TOGBankClassic_UI:SearchMatch(text, r.name, r.sender) then
 			out[#out + 1] = r
 		end
 	end
@@ -754,8 +751,7 @@ function Mailbox:DrawWindow()
 	-- is for; this is the window they have open when it matters.
 	self.StatusBar = TOGBankClassic_UI_StatusBar:AttachSides(window)
 
-	-- SEARCH-005: the addon's one search box (TOGBankSearchBox, Modules/UI.lua).
-	local search = TOGBankClassic_UI:Create("TOGBankSearchBox")
+	local search = TOGBankClassic_UI:CreateSearchBox()
 	search:SetPlaceholder("Filter by item, sender or subject")
 	search:SetMaxLetters(50)
 	search:SetRelativeWidth(0.5)

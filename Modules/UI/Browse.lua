@@ -1270,7 +1270,7 @@ function Browse:BuildCatalogueStrip(f, redraw, placeholder)
 	-- BuildSimpleStrip's (self-audit 9bce8d86 F3: this used to set the same group up by hand).
 	local strip = self:BuildSimpleStrip({ 220, 150, 130, 140, 110 }, STRIP_H)
 
-	local search = TOGBankClassic_UI:Create("TOGBankSearchBox")
+	local search = TOGBankClassic_UI:CreateSearchBox()
 	search:SetPlaceholder(placeholder)
 	search:SetMaxLetters(50)
 	search:SetWidth(TOGBankClassic_UI:UIScaled(220))   -- VISIBILITY-001 part 2: the box's font scales
@@ -1418,7 +1418,7 @@ function Browse:BuildBankerStrip()
 	local f = self.bankerFilter
 	local strip = self:BuildSimpleStrip({ 260 })
 	self.BankerStrip = strip
-	local search = TOGBankClassic_UI:Create("TOGBankSearchBox")
+	local search = TOGBankClassic_UI:CreateSearchBox()
 	search:SetPlaceholder("Search bankers, what they store")
 	search:SetMaxLetters(50)
 	search:SetWidth(TOGBankClassic_UI:UIScaled(260))
@@ -1439,7 +1439,7 @@ function Browse:BuildLogStrip()
 	local strip = self:BuildSimpleStrip({ 260, 110, 110 })
 	self.LogStrip = strip
 
-	local search = TOGBankClassic_UI:Create("TOGBankSearchBox")
+	local search = TOGBankClassic_UI:CreateSearchBox()
 	search:SetPlaceholder("Search the log by name, item, action")
 	search:SetMaxLetters(50)
 	search:SetWidth(TOGBankClassic_UI:UIScaled(260))

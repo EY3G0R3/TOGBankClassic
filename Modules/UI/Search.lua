@@ -592,11 +592,7 @@ function TOGBankClassic_UI_Search:DrawWindow()
 	self.Window = searchWindow
 	self.StatusBar = TOGBankClassic_UI_StatusBar:AttachSides(searchWindow)   -- SYNCED-001
 
-	-- SEARCH-005: the one search box the addon has (TOGBankSearchBox, Modules/UI.lua) -- magnifier,
-	-- placeholder, clear-X -- in place of an AceGUI EditBox with an "Item Name" label above it.
-	-- The placeholder carries the 3-letter rule the old label's tooltip did; the tooltip keeps the
-	-- rest.
-	local searchInput = TOGBankClassic_UI:Create("TOGBankSearchBox")
+	local searchInput = TOGBankClassic_UI:CreateSearchBox()
 	searchInput:SetMaxLetters(50)
 	searchInput:SetPlaceholder("Item name (3+ letters), or drag an item here")
 	TOGBankClassic_UI:AttachTooltip(searchInput, "ANCHOR_RIGHT", "Search Guild Bank", {
@@ -1211,7 +1207,7 @@ function TOGBankClassic_UI_Search:DrawContent()
 	local matchedItems = {}
 	for _, v in pairs(searchData.Corpus) do
 		if v then
-			local nameMatches = string.len(searchText) < 3 or string.find(v:lower(), searchText) ~= nil
+			local nameMatches = string.len(searchText) < 3 or TOGBankClassic_UI:SearchMatch(searchText, v)
 			if nameMatches then
 				local lookupList = searchData.Lookup[v]
 				if lookupList then

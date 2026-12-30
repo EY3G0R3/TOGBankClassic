@@ -1589,7 +1589,7 @@ function TOGBankClassic_UI_Requests:BuildBody(host, chrome, anchor)
 		self.FilterGroup = strip
 		local filterGroup = strip
 
-		local searchBox = TOGBankClassic_UI:Create("TOGBankSearchBox")
+		local searchBox = TOGBankClassic_UI:CreateSearchBox()
 		searchBox:SetPlaceholder("Search requests...")
 		-- A query is a word or two; the operator on the full-width cut: "the search bar doesn't
 		-- need to be this big, it's a waste of space".
